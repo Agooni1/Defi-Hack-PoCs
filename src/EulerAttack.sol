@@ -343,7 +343,7 @@ contract EulerExploitLiquidator {
         uint256 acc = EulerMarkets.interestAccumulator(address(DAI)); // 1e27
         uint256 D = (dShares * acc) / 1e27;
         console.log("Debt in underlying: ", D); // Convert to human-readable format
-        uint256 amounttoWithdraw = C - D -1e18; // Amount to withdraw in underlying units
+        uint256 amounttoWithdraw = C - D; // Amount to withdraw in underlying units
         console.log("Amount to withdraw in underlying units: ", amounttoWithdraw);
         console.log("DAI balance of Pool:", DAI.balanceOf(EULER_POOL)); //oh hahaha I was wondering why the HELL my amount to withdraw was reverting... THE POOL DOESN'T HAVE ENOUGH DAI
         if (amounttoWithdraw > DAI.balanceOf(EULER_POOL)) {
