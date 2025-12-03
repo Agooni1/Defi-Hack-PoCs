@@ -5,8 +5,8 @@ import {Test, console} from "forge-std/Test.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 // import {EulerExploiter} from "../src/EulerAttack.sol";
 // import {EulerExploiterComplete} from "../src/EulerAttackComplete.sol";
-import {EulerExploitDeployer} from "../src/EulerAttackComplete.sol";
-import {Target} from "../src/EulerAttackComplete.sol";
+import {EulerExploitDeployer} from "../../src/Euler/EulerAttackComplete.sol";
+import {Target} from "../../src/Euler/EulerAttackComplete.sol";
 
 
 

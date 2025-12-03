@@ -1,66 +1,21 @@
-## Foundry
+# DeFi Hack Proof-of-Concepts
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+This repository contains a collection of proof-of-concept (PoC) projects for several DeFi protocol exploits. The main purpose is for myself to learn and develop skills in solidity and smart contract security.
 
-Foundry consists of:
+*Note: Currently, only Balancer has a formal PoC and a detailed README. The others just have informal comments throughout for now.*
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Included PoCs
 
-## Documentation
-
-https://book.getfoundry.sh/
+- **Balancer**
+- **Beanstalk**
+- **Euler**
+- **Nomad**
+- **Platypus**
+    - Includes the original exploit as well as the 'reverse' exploit that recovered some of the stolen USDC.
+    - Refer to `test/Platypus/PlatypusHack` and `test/Platypus/PlatypusReverseHack`.
+ 
+Each folder contains the relevant contracts and test files to reproduce or analyze the exploit.
 
 ## Usage
 
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+Run `forge test --mp test/<protocol-name>/<ExploitFile>.t.sol`

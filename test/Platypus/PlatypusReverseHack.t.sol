@@ -3,8 +3,8 @@ pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import {PlatypusMasterReverseAttack_Proxy, PlatypusTreasuryReverseAttack_Proxy, PlatypusPoolReverseAttack_Proxy} from "../src/PlatypusReverseAttack_Proxy.sol";
-import {PlatypusAtack} from "../src/PlatypusAttack.sol";
+import {PlatypusMasterReverseAttack_Proxy, PlatypusTreasuryReverseAttack_Proxy, PlatypusPoolReverseAttack_Proxy} from "../../src/Platypus/PlatypusReverseAttack_Proxy.sol";
+import {PlatypusAttack} from "../../src/Platypus/PlatypusAttack.sol";
 
 interface IPool {
     function getReserves() external view returns (uint112 reserve0, uint112 reserve1, uint32 blockTimestampLast);
@@ -59,7 +59,7 @@ function executeOperation(
   ) external returns (bool);
 }
 
-contract platypusHackTest is Test {
+contract platypusReverseHackTest is Test {
 
     IExploiter Exploiter = IExploiter(0x67AfDD6489D40a01DaE65f709367E1b1D18a5322); // The actual attacker contract address
     IERC20 constant USDC = IERC20(0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E);
@@ -78,7 +78,7 @@ contract platypusHackTest is Test {
     }
 
     function setUp() public {
-        // vm.createSelectFork((vm.envString("AVAX_FORKING_URL")), 26381254); //one block before the actual recovery/reverse hack - oh you know what I think the "upgraded" reverse hack imokenentation was already done just the actual Tx wasn't sent yet
+        // vm.createSelectFork((vm.envString("AVAX_FORKING_URL")), 26381254); //one block before the actual recovery/reverse hack - oh you know what I think the "upgraded" reverse hack implementation was already done just the actual Tx wasn't sent yet
         vm.createSelectFork((vm.envString("AVAX_FORKING_URL")), 26343614); //one block after the actual hack (so before the reverse hack)
     }
 
@@ -87,9 +87,11 @@ contract platypusHackTest is Test {
         assertGt(USDC.balanceOf(address(Exploiter)), 2_400_000*1e6, "Exploiter should have all the USDC");
     }
 
-    // I belive the reversehack functioned on the basis of the attacker's public ExecuteOperation for the aave flashlona
-    // Since the attacker approves the pool to spend USDC, they "upgraded" the pool since its a proxy, and essentially transferred back and recovered all the USDC from the attacker
-    // the attacker only approves it for USDC though, which is why that was only what was recovered
+    // I believe the reversehack functioned on the basis of the attacker's public ExecuteOperation for the aave flashloan
+    // Since the attacker approves the pool to spend USDC, they "upgraded" the pool (since its a proxy), and essentially returned 
+    // true or 0 for all called functions. By the end of the tx, the exploiter logic had approved them for USDC, so they could 
+    // transfer back and recover all the USDC from the attacker. The attacker only approves the caller for USDC though, which is 
+    // why that was the only token that was recovered
     
     function test_ReverseHack() public checkSolvedByPlayer{
         console.log("Saviour address:", Savior);

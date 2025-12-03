@@ -11,7 +11,7 @@ interface IReplica {
    function process(bytes memory _message) external returns (bool _success);
 }
 // Ok so my understanding of the exploit is that the Nomad Bridge people initialized the Replica contract and didn't pass a committed/ trusted root, and since in solidity/ EVM having no variable assignment (root, uint256, address, etc) doesn't return NULL but a 0 value (or 0x00 in this case),
-// So if a message was not verified (i.e. it didn't have a comittedRoot)- its root would be 0x00, which is the same as the initialized root, so the message would be considered verified and processed - allowing anyone to pass any message
+// the 0x00 becomes the root. So if a message was not verified (i.e. it didn't have a comittedRoot)- its root would be 0x00, which is the same as the initialized root, so the message would be considered verified and processed - allowing anyone to pass any message
 // Man I don't know how somone could figure this out but couldn't figure out how to actually make an exploit contract. Pretty sure the initial attacker was just sending Tx's manually
 //Tx Hash: https://etherscan.io/tx/0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460
 contract NomadAttacker {
@@ -53,31 +53,32 @@ contract NomadAttacker {
 
 
 
-/** @dev Replica contract's process function so I don't have to keep finding this tab in my browser
-function process(bytes memory _message) public returns (bool _success) {
-       // ensure message was meant for this domain
-       bytes29 _m = _message.ref(0);
-       require(_m.destination() == localDomain, "!destination");
-       // ensure message has been proven
-       bytes32 _messageHash = _m.keccak();
-       require(acceptableRoot(messages[_messageHash]), "!proven");
-       // check re-entrancy guard
-       require(entered == 1, "!reentrant");
-       entered = 0;
-       // update message status as processed
-       messages[_messageHash] = LEGACY_STATUS_PROCESSED;
-       // call handle function
-       IMessageRecipient(_m.recipientAddress()).handle(
-           _m.origin(),
-           _m.nonce(),
-           _m.sender(),
-           _m.body().clone()
-       );
-       // emit process results
-       emit Process(_messageHash, true, "");
-       // reset re-entrancy guard
-       entered = 1;
-       // return true
-       return true;
-   }
-**/
+/** 
+ * @dev Replica contract's process function so I don't have to keep finding this tab in my browser
+ */
+// function process(bytes memory _message) public returns (bool _success) {
+//        // ensure message was meant for this domain
+//        bytes29 _m = _message.ref(0);
+//        require(_m.destination() == localDomain, "!destination");
+//        // ensure message has been proven
+//        bytes32 _messageHash = _m.keccak();
+//        require(acceptableRoot(messages[_messageHash]), "!proven");
+//        // check re-entrancy guard
+//        require(entered == 1, "!reentrant");
+//        entered = 0;
+//        // update message status as processed
+//        messages[_messageHash] = LEGACY_STATUS_PROCESSED;
+//        // call handle function
+//        IMessageRecipient(_m.recipientAddress()).handle(
+//            _m.origin(),
+//            _m.nonce(),
+//            _m.sender(),
+//            _m.body().clone()
+//        );
+//        // emit process results
+//        emit Process(_messageHash, true, "");
+//        // reset re-entrancy guard
+//        entered = 1;
+//        // return true
+//        return true;
+//    }

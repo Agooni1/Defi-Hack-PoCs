@@ -3,7 +3,7 @@ pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import {NomadAttacker} from "../src/NomadAttack.sol";
+import {NomadAttacker} from "../../src/Nomad/NomadAttack.sol";
 
 interface IReplica {
    function process(bytes memory _message) external returns (bool _success);

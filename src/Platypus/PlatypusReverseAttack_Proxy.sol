@@ -23,12 +23,12 @@ contract PlatypusMasterReverseAttack_Proxy {
 
     // }
 
-    function withdraw(address token, uint256 liquidity, uint256 miniumAmount, address to, uint256 deadline) external pure {
+    function withdraw(address, uint256, uint256, address, uint256) external pure {
       // return true; //maybe just do nothing???
       console.log("WITHDRAW CALLED");
     }
 
-    function deposit(uint256 _pid, uint256 _amount) external pure returns (uint256 reward, uint256[] memory additionalRewards){
+    function deposit(uint256, uint256) external pure returns (uint256, uint256[] memory) {
       console.log("MASTER DEPOSIT CALLED");
       // console.log("PID: ", _pid);
       // console.log("Amount: ", _amount);
@@ -36,7 +36,7 @@ contract PlatypusMasterReverseAttack_Proxy {
       return (0, new uint256[](0));
     }
 
-    function emergencyWithdraw(uint256 _pid) external pure {
+    function emergencyWithdraw(uint256) external pure {
       console.log("EMERGENCY WITHDRAW CALLED");
       // console.log("PID: ", _pid);
     }
@@ -46,6 +46,10 @@ contract PlatypusMasterReverseAttack_Proxy {
         console.logBytes4(msg.sig);
         console.logBytes(msg.data);
     } 
+
+    receive() external payable {
+        console.log("receive called");
+    }
 
 
 }
@@ -67,11 +71,11 @@ contract PlatypusTreasuryReverseAttack_Proxy {
 
     }
 
-    function borrow(ERC20 _token, uint256 _amount) external pure {
+    function borrow(ERC20, uint256) external pure {
       console.log("TREASURY BORROW CALLED");
     }
 
-    function positionView(address _user, ERC20 _token) external pure returns (PositionView memory) {
+    function positionView(address, ERC20) external pure returns (PositionView memory) {
         console.log("POSITION VIEW CALLED");
         return PositionView({
             collateralAmount: 0,
@@ -106,22 +110,21 @@ contract PlatypusPoolReverseAttack_Proxy {
         // proposer = _proposer; //proxy pattern rendered this broken.. need an initializer function
     }
 
-    function swap(uint256 _amount0Out, uint256 _amount1Out, address to, bytes calldata data) external view {
+    function swap(uint256 _amount0Out, uint256 _amount1Out, address to, bytes calldata data) external pure {
       console.log("SWAP CALLED");
       _amount0Out; _amount1Out; to; data;
     }
 
-    
-    function deposit(address _token, uint256 _amount, address to, uint256 _deadline) external returns (uint256 liquidity) {
+    function deposit(address, uint256, address, uint256) external pure returns (uint256) {
       console.log("POOL DEPOSIT CALLED");
-      _token; _amount; to; _deadline;
+      // _token; _amount; to; _deadline;
       // console.log("Token: ", _token);
       // console.log("Amount: ", _amount);
       // console.log("To: ", to);
       // console.log("Deadline: ", _deadline);
-      // return 0;
+      return 0;
     }
-    function assetOf(address _token) external view returns (address) {
+    function assetOf(address _token) external pure returns (address) {
       _token;
       return address(0xAEf735B1E7EcfAf8209ea46610585817Dc0a2E16);
     }
@@ -141,13 +144,13 @@ contract PlatypusPoolReverseAttack_Proxy {
     }
 
     function swap(
-        address fromToken,
-        address toToken,
-        uint256 fromAmount,
-        uint256 minimumToAmount,
-        address to,
-        uint256 deadline
-    ) external returns (uint256 actualToAmount, uint256 haircut) {
+        address, // fromToken,
+        address, // toToken,
+        uint256, // fromAmount,
+        uint256, // minimumToAmount,
+        address, // to
+        uint256 // deadline
+    ) external pure returns (uint256 actualToAmount, uint256 haircut) {
       console.log("POOL SWAP CALLED");
       return (0, 0); // Placeholder return values
     }
@@ -162,5 +165,8 @@ contract PlatypusPoolReverseAttack_Proxy {
       console.logBytes(msg.data);
     }
     // fallback() external payable { console.logBytes4(msg.sig); }
+    receive() external payable {
+      console.log('Receive called');
+    }
 
 }

@@ -4,3 +4,4 @@
 @uniswap-v3-core=lib/v3-core
 @openzeppelin=lib/openzeppelin-contracts
 @aave=lib/protocol-v2
+@balancer-labs=lib/@balancer-labs/pkg

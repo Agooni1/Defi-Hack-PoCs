@@ -3,7 +3,7 @@ pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import {PlatypusAtack} from "../src/platypusAttack.sol";
+import {PlatypusAttack} from "../../src/Platypus/PlatypusAttack.sol";
 
 interface IPool {
     function getReserves() external view returns (uint112 reserve0, uint112 reserve1, uint32 blockTimestampLast);
@@ -73,7 +73,7 @@ contract platypusHackTest is Test {
 
     function test_attack() public checkSolvedByPlayer{
 
-        PlatypusAtack platypusAttack = new PlatypusAtack();
+        PlatypusAttack platypusAttack = new PlatypusAttack();
 
         // deal(address(USDC), address(platypusAttack), 22_000_000_000); //give enough USDC to repay loan for development
 

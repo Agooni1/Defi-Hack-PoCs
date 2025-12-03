@@ -12,3 +12,14 @@ docs/
 
 # Dotenv file
 .env
+
+lib/
+node_modules/
+.DS_Store
+*.log
+.vscode/
+coverage/
+artifacts/
+build/
+*.tsbuildinfo
+*.sol.json
